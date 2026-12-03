@@ -232,3 +232,47 @@ custom-component::part(submit-button) {
 ```
 
 Remember that each exposed part creates an additional maintenance consideration and potential point of failure. Use parts judiciously as a fallback when CSS variables cannot meet customization requirements.
+
+## Safe-area insets on mobile (overlays)
+
+On mobile devices, system UI such as the status bar, notch, or home indicator may cover the top or bottom of the 
+screen. The Mags shell exposes the size of these areas through the following CSS variables, set on the host page 
+(they are inherited by your component through the Shadow DOM boundary):
+
+| Variable | Meaning |
+| --- | --- |
+| `--mh-safe-area-inset-top` | Space to keep free at the top of the screen |
+| `--mh-safe-area-inset-bottom` | Space to keep free at the bottom of the screen |
+
+Components that are positioned relative to the viewport (rather than inside the normal page flow) **must** take these 
+insets into account, so that their content is never hidden behind, or made unreachable by, system bars. This applies 
+to overlays such as:
+
+- dialogs / modals
+- bottom sheets and side sheets
+- snackbars / toasts
+- full-screen views, fixed or sticky headers, footers and floating action buttons
+
+**Note:** Always provide a fallback value (`0` when the variable is missing, e.g. on desktop).
+
+### How to implement it:
+
+```css
+.my-bottom-sheet {
+  position: fixed;
+  bottom: 0;
+  padding-bottom: calc(var(--mh-safe-area-inset-bottom, 0px) + 16px);
+}
+
+.my-dialog {
+  margin-top: calc(var(--mh-safe-area-inset-top, 0px) + 16px);
+  margin-bottom: calc(var(--mh-safe-area-inset-bottom, 0px) + 16px);
+}
+
+.my-snackbar {
+  margin-bottom: calc(var(--mh-safe-area-inset-bottom, 0px) + 8px);
+}
+```
+
+Test your overlays on a real device or emulator with a notch / gesture bar, and verify that no actionable element 
+(e.g. a dialog's confirm button) is covered.
