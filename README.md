@@ -19,6 +19,11 @@ so if you prefer to dig in through the code, that's also an option.
 In that case your best starting point is [MyHealthModule](./src/module/module.ts).  
 Everything else builds up from there.
 
+## Migration
+
+Versioning of this library follows [SemVer](https://semver.org/) rules. 
+If you need to do a "major" upgrade, please follow the [migration guides](./MIGRATION.md).
+
 ## Example web component module
 
 Example of one web component module with multiple components that work together.  

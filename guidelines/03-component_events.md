@@ -21,14 +21,16 @@ The integration library provides a few generic-purpose events that will cover mo
 | --- | --- | --- |
 | `open` | display a web component | `componentTag`: The `tagName` of the component to display. |
 | | | `props`: Optional properties to pass to the component. |
-| `print` | print some content | `title`: The title of the print job (e.g., the document name or page title). |
-| | | `content`: The content to be printed. |
-| | | `mimeType`: The mime type of the requested print format. |
-| | | `orientation`: The orientation of the printed document (portrait or landscape). |
+| `download` | download a document on device | See [document events](#document-events). |
+| `print` | send a document to printer | See [document events](#document-events). |
 | `refresh` | reload data of the active web component | `status`: The status of the refresh operation. |
 | `select` | select an item | `type`: Discriminator to determine what is being selected. |
 | | | `id`: The ID of the selected item. |
+| `share` | share a document natively | See [document events](#document-events). |
+| `view` | view a document directly in the app | See [document events](#document-events). |
 
+
+### Document events
 
 The following events are all related to document handling, and share a few common payload properties.
 
@@ -88,6 +90,26 @@ The host application will just execute whatever's being requested by the web com
 Nevertheless, a host application may still decide to ignore requested actions for security reasons.  
 For example, the MAGS mobile app will never allow sharing a document, as it would make it too trivially easy for a 
 user to expose sensitive data to others.
+
+## Event details
+
+### DownloadEvent
+
+Request the host application to download a document.
+
+```ts
+import { downloadEvent } from '@smals-belgium/myhealth-wc-integration';
+
+export class MyWebComponent {
+  onButtonClick() {
+    this.dispatchEvent(downloadEvent({
+      title: 'my-document.pdf',
+      content: 'some content',
+      mimeType: 'application/pdf'
+    }));
+  }
+}
+```
 
 ### OpenEvent
 
@@ -210,6 +232,56 @@ export class MyWebComponent {
     this.dispatchEvent(selectEvent({
       type: 'my-item',
       id: '123'
+    }));
+  }
+}
+```
+
+### ShareEvent
+
+Request the host application to share a document.
+
+**IMPORTANT** While security concerns are the responsibility of the web component developers,
+a host application may still decide to ignore this event for security reasons.
+
+```ts
+import { shareEvent } from '@smals-belgium/myhealth-wc-integration';
+
+export class MyWebComponent {
+  onButtonClick() {
+    this.dispatchEvent(shareEvent({
+      title: 'my-document.pdf',
+      description: 'This is a document for you',
+      content: 'some content',
+      mimeType: 'application/pdf'
+    }));
+  }
+}
+```
+
+### ViewEvent
+
+Request the host application to (pre)view a document directly in the app.
+
+The `actions` property is a list of actions that the document viewer should put at the user's disposal when viewing
+this document (`'download' | 'print' | 'search' | 'share' | 'zoom-to-fit'`).
+The list may be empty, in which case the user can only view in the app and nothing else.
+
+**IMPORTANT** While security concerns are the responsibility of the web component developers,
+a host application may still decide to ignore requested actions for security reasons.
+For example: the MAGS mobile app will never display a "share" button, but other host apps may have less strict rules.
+
+```ts
+import { viewEvent } from '@smals-belgium/myhealth-wc-integration';
+
+export class MyWebComponent {
+  onButtonClick() {
+    this.dispatchEvent(viewEvent({
+      title: 'my-document.pdf',
+      actions: ['download', 'print'],
+      printOrientation: 'portrait',
+      content: 'some content',
+      mimeType: 'application/pdf'
     }));
   }
 }

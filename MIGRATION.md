@@ -27,10 +27,10 @@ the host. Your document content can now be sent as a `Blob`. If you must send it
     - plain text (`text/plain`)
     - html (`text/html`)
     - svg images (`image/svg+xml`)
-  - it's a binary file type: send as a base64 encoded string (not a URL format)
+  - if it's a binary file type: send as a base64 encoded string (not a URL format)
 
 Alternatively, the host can also access your documents directly from your server if you provide a `url` property
-instead of `content`. Note that in this case, the mime type must provided as a response header.
+instead of `content`. Note that in this case, the mime type must be provided as a response header.
 
 ### Adjust custom events to built-in
 
