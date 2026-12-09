@@ -1,3 +1,7 @@
+> [!WARNING]
+> **⚠️ ARCHIVED:** This repository is no longer maintained. The project has moved to [smals-belgium/shared-myhealth](https://github.com/smals-belgium/shared-myhealth/tree/main/packages/web-component-integration).
+> The up-to-date version of this page is at: https://github.com/smals-belgium/shared-myhealth/blob/main/packages/web-component-integration/guidelines/19-access_management.md
+
 # Guideline on access management and documentation for Web Components Developers
 
 This guideline explains what technical teams must document about access management when developing new web components that integrate with the MyHealth WC Integration library and call backend APIs. It standardizes how to describe JWT construction, client onboarding, scopes/claims, and token exchange behavior, so consumers and platform teams can integrate securely and predictably.

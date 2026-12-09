@@ -1,3 +1,7 @@
+> [!WARNING]
+> **⚠️ ARCHIVED:** This repository is no longer maintained. The project has moved to [smals-belgium/shared-myhealth](https://github.com/smals-belgium/shared-myhealth/tree/main/packages/web-component-integration).
+> The up-to-date version of this page is at: https://github.com/smals-belgium/shared-myhealth/blob/main/packages/web-component-integration/guidelines/18-documentation.md
+
 # Guideline for documentation
 
 Each web component must be properly documented.  

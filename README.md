@@ -1,3 +1,7 @@
+> [!WARNING]
+> **⚠️ ARCHIVED:** This repository is no longer maintained. The project has moved to [smals-belgium/shared-myhealth](https://github.com/smals-belgium/shared-myhealth/tree/main/packages/web-component-integration).
+> The up-to-date version of this README is at: https://github.com/smals-belgium/shared-myhealth/blob/main/packages/web-component-integration/README.md
+
 # MyHealth - Web Component Integration
 
 This module defines the types used to describe the inputs and outputs exposed by the MyHealth Web Components.

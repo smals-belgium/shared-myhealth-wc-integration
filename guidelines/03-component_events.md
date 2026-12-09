@@ -1,3 +1,7 @@
+> [!WARNING]
+> **⚠️ ARCHIVED:** This repository is no longer maintained. The project has moved to [smals-belgium/shared-myhealth](https://github.com/smals-belgium/shared-myhealth/tree/main/packages/web-component-integration).
+> The up-to-date version of this page is at: https://github.com/smals-belgium/shared-myhealth/blob/main/packages/web-component-integration/guidelines/03-component_events.md
+
 # Guideline on component events
 
 Web components can emit events that should be handled by the host application. For the vast majority of interactions

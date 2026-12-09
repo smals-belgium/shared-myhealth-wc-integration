@@ -1,3 +1,7 @@
+> [!WARNING]
+> **⚠️ ARCHIVED:** This repository is no longer maintained. The project has moved to [smals-belgium/shared-myhealth](https://github.com/smals-belgium/shared-myhealth/tree/main/packages/web-component-integration).
+> The up-to-date version of this page is at: https://github.com/smals-belgium/shared-myhealth/blob/main/packages/web-component-integration/guidelines/05-modules.md
+
 # Guidelines on web component modules
 
 A module is a **technical** grouping of web components, as opposed to a `family` which is a **functional** grouping (cf [granularity guideline](./01-granularity.md)).  
